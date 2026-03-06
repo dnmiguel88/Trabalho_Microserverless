@@ -1,0 +1,33 @@
+service: ecommerce-feedback-system
+
+provider:
+  name: aws
+  runtime: python3.9
+  region: us-east-1
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - sqs:SendMessage
+            - dynamodb:PutItem
+          Resource: "*"
+
+functions:
+  receberFeedback:
+    handler: handler.receber_feedback
+    environment:
+      SQS_QUEUE_URL: 'https://sqs.us-east-1.amazonaws.com/463436898484/FeedbacksReclamacoesQueue'
+    events:
+      - http:
+          path: feedback
+          method: post
+          request:
+            schemas:
+              application/json: ${file(schema.json)}
+
+  processarFeedback:
+    handler: handler.processar_e_salvar
+    events:
+      - sqs:
+          arn: 'arn:aws:sqs:us-east-1:463436898484:FeedbacksReclamacoesQueue'

@@ -1,0 +1,28 @@
+{
+    "type": "object",
+    "properties": {
+        "id_cliente": {
+            "type": "string"
+        },
+        "descricao": {
+            "type": "string"
+        },
+        "categoria": {
+            "enum": [
+                "elogio",
+                "reclamação",
+                "sugestão"
+            ]
+        },
+        "data_hora": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "id_cliente",
+        "descricao",
+        "categoria",
+        "data_hora"
+    ],
+    "additionalProperties": false
+}
